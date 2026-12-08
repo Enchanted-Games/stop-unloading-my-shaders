@@ -15,7 +15,7 @@ pluginManagement {
 
 plugins {
     id("dev.kikugie.stonecutter") version "0.9.2"
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.9.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 stonecutter {
@@ -28,9 +28,9 @@ stonecutter {
 
         // use fabric_remap as the loader for obfuscated minecraft versions (1.21.11 or below)
 
-        ver("26.3", "fabric")
+        ver("26.4", "fabric")
 
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4-fabric"
     }
 }
 
