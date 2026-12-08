@@ -3,7 +3,7 @@ id = "eg_stop_unloading_my_shaders"
 name = "Stop Unloading My Resourcepacks"
 description = "Prevents the game from disabling all resourcepacks if a shader-related error occurs. Instead, errors will be displayed in-game"
 group = "games.enchanted"
-version = "1.6.0"
+version = "1.7.0"
 license = "CC BY-NC 4.0"
 website_url = "https://enchanted.games/"
 source_url = "https://github.com/Enchanted-Games/stop-unloading-my-shaders"
@@ -22,7 +22,7 @@ dep_str.fabric-loader = ">=0.20"
 deps.minecraft = "26.4-rc-2"
 
 [fabric."26.4"]
-dep_str.minecraft = ">=26.4-rc.1"
+dep_str.minecraft = ">=26.4-rc.1 <26.5"
 
 deps.fabric-api = "0.169.2+26.4"
 dep_str.fabric-api = ">=0.169.2+26.4"
