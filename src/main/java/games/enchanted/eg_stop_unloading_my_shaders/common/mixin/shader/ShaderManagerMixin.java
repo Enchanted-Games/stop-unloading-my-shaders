@@ -2,10 +2,9 @@ package games.enchanted.eg_stop_unloading_my_shaders.common.mixin.shader;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.blaze3d.pipeline.PipelineBuilder;
 import games.enchanted.eg_stop_unloading_my_shaders.common.ShaderReloadManager;
 import games.enchanted.eg_stop_unloading_my_shaders.common.translations.Messages;
-import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.ShaderManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -31,7 +30,7 @@ public class ShaderManagerMixin {
         at = @At("TAIL"),
         method = "apply"
     )
-    private void eg_sumr$onShaderManagerFinish(GpuDevice device, @Coerce Object compilations, CallbackInfo ci) {
+    private void eg_sumr$onShaderManagerFinish(PipelineBuilder pipelineBuilder, @Coerce Object compilations, CallbackInfo ci) {
         ShaderReloadManager.finishedVanillaReload();
     }
 

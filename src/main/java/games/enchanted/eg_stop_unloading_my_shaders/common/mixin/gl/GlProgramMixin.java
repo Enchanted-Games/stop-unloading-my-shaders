@@ -15,7 +15,8 @@ public class GlProgramMixin {
     @ModifyVariable(
         at = @At("HEAD"),
         method = "link",
-        argsOnly = true
+        argsOnly = true,
+        name = "compiledShaders"
     )
     private static List<GlShaderModule> removeDuplicateCompiledShaders(List<GlShaderModule> compiledShaders) {
         List<ShaderType> addedTypes = new ArrayList<>();

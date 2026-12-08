@@ -36,14 +36,4 @@ public class CustomOverlayRendererMixin {
 
         CustomOverlayManager.INSTANCE.extractRenderState(graphics);
     }
-
-    @Inject(
-        at = @At(value = "TAIL"),
-        method = "tick"
-    )
-    private void eg_sumr$tickCustomOverlay(CallbackInfo ci) {
-        if(!this.minecraft.isGameLoadFinished()) return;
-
-        CustomOverlayManager.INSTANCE.tick();
-    }
 }

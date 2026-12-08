@@ -27,7 +27,7 @@ public abstract class CustomOverlayMouseEventsMixin {
         method = "onScroll",
         cancellable = true
     )
-    private void eg_sumr$scrollCustomOverlays(long windowPointer, double xOffset, double yOffset, CallbackInfo ci, @Local(ordinal = 3) double xScroll, @Local(ordinal = 4) double yScroll) {
+    private void eg_sumr$scrollCustomOverlays(long handle, double xoffset, double yoffset, CallbackInfo ci, @Local(name = "scaledXOffset") double xScroll, @Local(name = "scaledYOffset") double yScroll) {
         double xPos = this.getScaledXPos(this.minecraft.getWindow());
         double yPos = this.getScaledYPos(this.minecraft.getWindow());
         boolean shouldCancel = CustomOverlayManager.INSTANCE.scrollOverlays(xPos, yPos, xScroll, yScroll);
@@ -39,10 +39,10 @@ public abstract class CustomOverlayMouseEventsMixin {
         method = "onButton",
         cancellable = true
     )
-    private void eg_sumr$clickCustomOverlays(long window, MouseButtonInfo buttonInfo, int action, CallbackInfo ci) {
+    private void eg_sumr$clickCustomOverlays(long handle, MouseButtonInfo rawButtonInfo, int action, CallbackInfo ci) {
         double xPos = this.getScaledXPos(this.minecraft.getWindow());
         double yPos = this.getScaledYPos(this.minecraft.getWindow());
-        boolean shouldCancel = CustomOverlayManager.INSTANCE.clickOverlays(new MouseButtonEvent(xPos, yPos, buttonInfo));
+        boolean shouldCancel = CustomOverlayManager.INSTANCE.clickOverlays(new MouseButtonEvent(xPos, yPos, rawButtonInfo));
         if(shouldCancel) ci.cancel();
     }
 }
