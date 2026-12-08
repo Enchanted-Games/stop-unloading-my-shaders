@@ -3,12 +3,13 @@ package games.enchanted.eg_stop_unloading_my_shaders.common.screen;
 import games.enchanted.eg_stop_unloading_my_shaders.common.ModConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ComponentRenderUtils;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -147,14 +148,14 @@ public class ShaderMessageOverlay extends CustomOverlay {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if(this.splitMessageLines.isEmpty() || (this.messagesCollapsed && this.rawMessages.isEmpty())) return;
         int scrollIndex = (this.messagesCollapsed ? 0 : this.currentScrollIndex);
         int linesToRender = Math.min(this.splitMessageLines.size() - scrollIndex, maxVisibleLines);
         int width = lineWidth + (PADDING_INLINE * 2);
 
-        guiGraphics.pose().pushMatrix();
-        guiGraphics.pose().scale(this.scale);
+        graphics.pose().pushMatrix();
+        graphics.pose().scale(this.scale);
 
         for (int i = 0; i < linesToRender; i++) {
             boolean isLastVisible = i == linesToRender - 1;
@@ -163,15 +164,15 @@ public class ShaderMessageOverlay extends CustomOverlay {
             int y = PADDING_BLOCK + (i * lineHeight);
             int height = isLastVisible ? lineHeight + PADDING_BLOCK : lineHeight;
 
-            guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
-                isHoveringScrollBox(mouseX, mouseY) ? LINE_BACKGROUND_HOVER_LOCATION : LINE_BACKGROUND_LOCATION,
+            graphics.blitSprite(
+                GuiPipeline.TEXTURED,
+                isHoveringScrollBox(graphics.mouseX(), graphics.mouseY()) ? LINE_BACKGROUND_HOVER_LOCATION : LINE_BACKGROUND_LOCATION,
                 0,
                 isFirstVisible ? 0 : y,
                 width,
                 isFirstVisible ? y + height : height
             );
-            guiGraphics.text(
+            graphics.text(
                 Minecraft.getInstance().font,
                 this.splitMessageLines.get(i + scrollIndex),
                 x,
@@ -185,8 +186,8 @@ public class ShaderMessageOverlay extends CustomOverlay {
         boolean isAtBottom = scrollIndex >= this.splitMessageLines.size() - this.maxVisibleLines;
 
         if(!isAtTop && !this.messagesCollapsed) {
-            guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(
+                GuiPipeline.TEXTURED,
                 ARROW_UP_LOCATION,
                 width / 2 - ARROW_SIZE / 2,
                 0,
@@ -196,8 +197,8 @@ public class ShaderMessageOverlay extends CustomOverlay {
         }
 
         if(!isAtBottom && !this.messagesCollapsed) {
-            guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+            graphics.blitSprite(
+                GuiPipeline.TEXTURED,
                 ARROW_DOWN_LOCATION,
                 width / 2 - ARROW_SIZE / 2,
                 linesToRender * lineHeight + PADDING_BLOCK,
@@ -206,6 +207,6 @@ public class ShaderMessageOverlay extends CustomOverlay {
             );
         }
 
-        guiGraphics.pose().popMatrix();
+        graphics.pose().popMatrix();
     }
 }

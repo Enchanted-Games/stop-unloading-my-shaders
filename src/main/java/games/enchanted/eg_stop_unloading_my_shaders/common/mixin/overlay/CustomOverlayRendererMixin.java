@@ -34,6 +34,16 @@ public class CustomOverlayRendererMixin {
         int mouseY = (int)mouseHandler.getScaledYPos(window);
         GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(this.minecraft, ((GuiRendererAccessor) this.guiRenderer).eg_sumr$getRenderState(), mouseX, mouseY);
 
-        CustomOverlayManager.INSTANCE.extractRenderState(graphics, mouseX, mouseY, deltaTracker.getGameTimeDeltaTicks());
+        CustomOverlayManager.INSTANCE.extractRenderState(graphics);
+    }
+
+    @Inject(
+        at = @At(value = "TAIL"),
+        method = "tick"
+    )
+    private void eg_sumr$tickCustomOverlay(CallbackInfo ci) {
+        if(!this.minecraft.isGameLoadFinished()) return;
+
+        CustomOverlayManager.INSTANCE.tick();
     }
 }
